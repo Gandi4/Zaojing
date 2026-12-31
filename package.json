@@ -1,6 +1,6 @@
 {
   "name": "rivercounty",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "造境集 · 离线互动故事与经营游戏创作工具",
   "main": "desktop.js",
   "scripts": {

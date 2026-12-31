@@ -364,6 +364,143 @@ const Atelier = (() => {
       btn(tile,"看看《"+book.name+"》",()=>id==="@summer"?summerPage(moodShelf):detail(book),true);
     }
   }
+  // Only portable story fields and progress. Generate local identifiers on import.
+  function installStarter(){
+    ensureExamples();
+    const bundle={
+  "samples": [
+    {
+      "work": "demo-credit",
+      "rev": 26,
+      "at": "shop",
+      "now": 7740,
+      "seq": 8,
+      "stock": {
+        "bread": 4,
+        "cash": 40,
+        "flour": 4
+      },
+      "log": [
+        "第 1 天 09:00 · 售卖",
+        "第 1 天 09:00 · 进货",
+        "第 1 天 09:30 · 制作",
+        "第 1 天 10:00 · 制作",
+        "第 1 天 10:00 · 售卖",
+        "第 1 天 10:00 · 进货",
+        "第 1 天 10:00 · 进货",
+        "第 2 天 09:00 · 店租",
+        "第 2 天 09:00 · 固定收入",
+        "第 2 天 09:00 · 售卖",
+        "第 2 天 09:00 · 进货",
+        "第 2 天 09:30 · 制作",
+        "第 2 天 09:30 · 售卖",
+        "第 3 天 09:00 · 进货",
+        "第 3 天 09:30 · 制作",
+        "第 3 天 09:30 · 售卖",
+        "第 4 天 09:00 · 进货",
+        "第 4 天 09:30 · 制作",
+        "第 4 天 09:30 · 售卖",
+        "第 5 天 09:00 · 进货",
+        "第 5 天 09:30 · 制作",
+        "第 5 天 09:30 · 售卖",
+        "第 6 天 09:00 · 进货"
+      ],
+      "seen": [],
+      "steps": [
+        "制作",
+        "售卖",
+        "sleep",
+        "进货",
+        "制作",
+        "售卖",
+        "sleep",
+        "进货",
+        "制作",
+        "售卖",
+        "sleep",
+        "进货",
+        "制作",
+        "售卖",
+        "sleep",
+        "进货",
+        "制作",
+        "售卖",
+        "sleep",
+        "进货",
+        "制作",
+        "售卖",
+        "sleep",
+        "进货",
+        "制作",
+        "售卖",
+        "sleep"
+      ]
+    },
+    {
+      "work": "demo-rain",
+      "rev": 1,
+      "at": "qing",
+      "now": 540,
+      "seq": 0,
+      "stock": {
+        "promise": 0
+      },
+      "log": [],
+      "seen": [
+        "first"
+      ],
+      "steps": []
+    }
+  ],
+  "pages": [
+    {
+      "id": "first",
+      "text": "你撑着伞走过石桥，看见外婆的花店还亮着灯。门上的铜铃轻轻响了。\n\n可你记得很清楚，十年前，还是你亲手锁的门。",
+      "name": "初雪",
+      "scenery": "snowshop"
+    },
+    {
+      "id": "letter",
+      "text": "信封里夹着一朵红山茶，信纸上只有一行字。\n\n“要是想我，就摇一下铃。要是过得很好，就替我把花送到桥上。”",
+      "name": "柜台上的信",
+      "scenery": "snowbell"
+    },
+    {
+      "id": "garden",
+      "text": "门后是满园盛开的山茶。藤椅上搭着你小时候的围巾，旁边摆着两杯热茶。\n\n“又长高了。”有人笑着说。",
+      "name": "再坐一会儿",
+      "scenery": "snowgarden"
+    },
+    {
+      "id": "bridge",
+      "text": "天亮时，桥栏上已经放满了红山茶。卖豆浆的阿姨走过来，把她的那朵挨着你的放好。\n\n原来外婆给这么多人写过信。",
+      "name": "给春天的信",
+      "scenery": "snowbridge"
+    }
+  ]
+};
+    db.update(d=>{
+      if(d.starter101) return;
+      const draft=winterStory();
+      for(const page of bundle.pages) Object.assign(by(draft.nodes,page.id),page);
+      draft.name+=" · 改写本";
+      draft.modified=Date.now();
+      d.drafts[draft.id]=draft;
+      for(const {work,steps,seen,...state} of bundle.samples){
+        const book=d.books[work+"@1"];
+        if(!book || !book.id.startsWith("demo-"))continue;
+        const s=Object.assign(L.fresh(book),state,{seen});
+        s.queue=[];
+        s.plan=steps.map(name=>name==="sleep"?name:book.actions.find(a=>a.name===name)?.id);
+        if(s.plan.includes(undefined))s.plan=[];
+        s.history=seen.map(id=>by(book.nodes,id)).filter(Boolean).map(({id,text,speaker})=>({id,text,speaker}));
+        const slot="示例",key=[work,book.version,s.run,s.branch,slot].join("/");
+        d.saves[key]={s,slot,time:Date.now()};
+        if(work==="demo-rain" && !d.last)d.last=key;
+      }
+      d.starter101=true;
+    });
+  }
   function homePage() {
     test = false;
     auto = false;
@@ -373,7 +510,10 @@ const Atelier = (() => {
     dirty = false;
     try {
       expireTrash();
-      db.read();
+      const initial=db.read();
+      if(!initial.starter101 && !initial.last && !Object.keys(initial.saves).length &&
+         !Object.keys(initial.drafts).length && !Object.keys(initial.trash||{}).length &&
+         Object.values(initial.books).every(b=>b.source==="示例作品")) installStarter();
     } catch {
       Studio.legacy();
       notice(
@@ -386,7 +526,8 @@ const Atelier = (() => {
     const recent=Array.from(recentIndex(d).values()).sort((a,b)=>b.rec.time-a.rec.time);
     const last=recent.find(x=>x.key===d.last) || recent[0];
     const draft=Object.values(d.drafts).sort((a,b)=>b.modified-a.modified)[0];
-    mini(h,"正式版 1.0.0");
+    mini(h,"正式版 1.0.1");
+    if(!d.starter101)btn(h,"添加示例存档和改写本",()=>{installStarter();homePage()});
     btn(h,"我的收藏",()=>browseShelf("我的收藏"));
     btn(h,"导入作品",()=>importBook(homePage));
     btn(h,"设置",settings);
@@ -399,8 +540,8 @@ const Atelier = (() => {
     const shortcuts=el(box,"div","","portalPair");
     if(last){
       const {book,rec,key}=last;
-      const actions=portalCard(shortcuts,"最近游玩 · 第 "+book.version+" 版",book,progressLabel(rec));
-      btn(actions,rec.s.end?"查看结局":"继续这局",()=>load(key),true);
+      const actions=portalCard(shortcuts,(rec.slot==="示例"?"示例进度 · 第 ":"最近游玩 · 第 ")+book.version+" 版",book,progressLabel(rec));
+      btn(actions,rec.s.end?"查看结局":rec.slot==="示例"?"接着玩示例":"继续这局",()=>load(key),true); if(rec.slot==="示例")btn(actions,"从头开始",()=>playNew(book));
       btn(actions,"更多进度",()=>browseShelf("最近游玩"));
     } else {
       const actions=portalCard(shortcuts,"第一次游玩",{id:"demo-rain",name:"雨天的约定"},"插画短篇 · 两个结局");
@@ -3789,7 +3930,7 @@ const Atelier = (() => {
       db.update((x) => {
         x.books["demo-market@1"] = marketStory();
       });
-    if (d.books["demo-dialogue@1"]) return;
+    if (["demo-dialogue","demo-shop","demo-credit"].every(id=>d.books[id+"@1"])) return;
     const demo = L.project();
     demo.id = "demo-dialogue";
     demo.name = "雨天的约定";
@@ -3815,7 +3956,7 @@ const Atelier = (() => {
         b.version = 1;
         b.source = "示例作品";
         b.remix = true;
-        x.books[b.id + "@1"] = b;
+        x.books[b.id + "@1"] ??= b;
       }
     });
   }

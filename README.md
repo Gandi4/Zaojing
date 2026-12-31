@@ -1,14 +1,16 @@
 # 造境集
 
-**Windows x64 · 1.0.0 · 中文离线创作与游玩**
+**Windows x64 · 1.0.1 · 中文离线创作与游玩**
 
 想写一个有两个结局的故事，或开一家能自己定价的面包房？造境集把编写、试玩和正式游玩放在同一款桌面软件里。创作不需要写代码。
 
 ![造境集原创插画](systems/portal.png)
 
+首次打开就有 7 部示例作品、1 份可编辑的花店改写本和 2 份示例存档。可以从雨夜车站的选择接着读，也可以打开「最近游玩」，从《小满的账本》第六天开始经营。已有作品的用户可在首页点「添加示例存档和改写本」。
+
 ## 先玩五分钟
 
-1. [点击下载 Windows 便携版](https://github.com/Gandi4/Zaojing/releases/download/v1.0.0/Zaojing-1.0.0-win-x64.exe)  `Zaojing-1.0.0-win-x64.exe`。源码 ZIP 供开发使用。
+1. [点击下载 Windows 便携版](https://github.com/Gandi4/Zaojing/releases/download/v1.0.1/Zaojing-1.0.1-win-x64.exe)  `Zaojing-1.0.1-win-x64.exe`。源码 ZIP 供开发使用。
 2. 把 EXE 单独放进一个可写的文件夹，例如 `D:\Games\Zaojing`，双击启动。无需安装 Node.js 或注册账号。
 3. 点 **帮我选**，挑一种玩法。按 F11 切换全屏，Esc 退出全屏。
 
@@ -65,10 +67,10 @@ npm start
 
 ## 发行状态与反馈
 
-当前 Windows 便携包未签名，尚未完成 1.0.0 的独立环境回归验收。[发行页](https://github.com/Gandi4/Zaojing/releases/tag/v1.0.0) 提供程序和 SHA256SUMS.txt。可用以下命令核对下载文件与发布页上的 SHA-256 是否一致。
+[发行页](https://github.com/Gandi4/Zaojing/releases/tag/v1.0.1) 提供程序和 SHA256SUMS.txt。可用以下命令核对下载文件与发布页上的 SHA-256 是否一致。
 
 ```powershell
-Get-FileHash .\Zaojing-1.0.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Zaojing-1.0.1-win-x64.exe -Algorithm SHA256
 ```
 
 遇到问题时，请在 [Issues](https://github.com/Gandi4/Zaojing/issues) 写明软件版本、Windows 版本、操作步骤、预期结果和实际表现。截图请遮去个人信息，无需公开整个数据目录。
