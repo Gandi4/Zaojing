@@ -1,0 +1,20 @@
+const L=require('./systems/loom'),a=require('assert/strict')
+const p=L.bakery(), db=new L.Shelf({getItem(){return this.v},setItem(k,v){if(this.fail)throw Error('full');this.v=v}})
+db.update(d=>d.books[p.id+'@0']=p)
+let s=L.fresh(p)
+function act(c){s=L.step(p,s,c)}
+const visit=()=>{act(p.actions[0].id);act(p.nodes[0].options[0].id)}
+visit();a.throws(()=>L.step(p,s,p.nodes[0].options[0].id,1))
+const first=db.save(s,'1')
+visit();act(p.actions[0].id);a.throws(()=>act(p.nodes[0].options[0].id),/还差/);act(p.nodes[0].options[1].id)
+act('sleep');a.equal(s.question,1);act('delay');a.equal(s.question,2)
+const k=db.save(s);db.save(L.fresh(p));s=db.load(k);a.equal(s.stock.cash,17);a.equal(s.question,2)
+act('collect');a.equal(s.stock.cash,31);a.equal(s.stock.bread,1);a.equal(s.bills[0].state,'延期');act('sleep');a.equal(s.stock.cash,41)
+db.save(s);a.notEqual(db.load(first).branch,s.branch)
+db.store.fail=true;a.throws(()=>db.save(L.fresh(p)));a.equal(db.load(k).stock.cash,41);db.store.fail=false
+db.update(d=>d.saves.bad={});a.throws(()=>db.load('bad'));a.equal(db.load(k).stock.cash,41)
+s=db.load(first);act('sleep');act('delay');a.equal(s.stock.cash,21);act('sleep');a.equal(s.stock.cash,31)
+s=db.load(first);act('sleep');act('collect');a.equal(s.stock.cash,31);act('sleep');a.equal(s.stock.cash,31)
+p.items[0].local=true;s=L.fresh(p);s.place='a';visit();s.place='b';a.equal(L.qty(s,p,'bread'),5);s.place='a';a.equal(L.qty(s,p,'bread'),3)
+p.nodes[0].options.reverse();p.people[0].name='改名';act(p.actions[0].id);a.equal(L.by(p.nodes,s.at).speaker,p.people[0].id)
+console.log('PASS ledger · slots · isolation · restore · branch')

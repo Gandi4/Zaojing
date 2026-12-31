@@ -1,0 +1,710 @@
+body:has(.planner) {
+  width: min(97%, 1180px);
+  margin: 1.6vh auto;
+}
+body:has(.planner) > h1,
+body:has(.planner) > small {
+  display: none;
+}
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(128px, 16vw, 186px);
+  min-height: 96vh;
+}
+.planner .desk {
+  padding: clamp(16px, 3vw, 42px);
+  min-width: 0;
+}
+.planner .desk > h3 {
+  margin: 0 0 12px;
+  font-size: 25px;
+}
+.dock {
+  border-left: 1px solid var(--rule);
+  background: #f4f3e9;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.dock .hubNav {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  position: sticky;
+  top: 16px;
+}
+.dock .hubNav button,
+.dock .endDay {
+  border: 1px solid #c0cfbf;
+  border-radius: 12px;
+  padding: 18px 4px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  background: var(--paper);
+  color: var(--jade);
+  margin: 0;
+}
+.dock .hubNav button[aria-pressed="true"],
+.dock .hubNav button:hover {
+  background: var(--jade);
+  color: white;
+}
+.dock .endDay {
+  margin-top: auto;
+  position: sticky;
+  bottom: 14px;
+  background: #a34b2c;
+  color: white;
+}
+.dock .endDay:hover {
+  background: #833b22;
+}
+.desk .weekModes {
+  margin: 0 0 12px;
+}
+.desk > .actions {
+  gap: 12px;
+}
+.desk > .actions > button {
+  padding: 18px;
+}
+.desk .dayNote {
+  line-height: 1.8;
+}
+.eventCard {
+  margin: auto 0;
+  padding: 18px 0;
+}
+.eventTop,
+.readingTools,
+.signal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.eventTop button,
+.readingTools button,
+.showUI {
+  width: auto;
+  margin: 0;
+  background: none;
+  color: var(--jade);
+  padding: 6px 9px;
+  font-size: 14px;
+}
+.dialogue {
+  padding: 18px 0;
+  font-size: 18px;
+  line-height: 1.9;
+}
+.dialogue h2 {
+  margin: 0;
+}
+.prose {
+  cursor: pointer;
+}
+.speaker {
+  display: none;
+}
+.answers button {
+  background: var(--soft);
+  color: var(--jade);
+  padding: 14px;
+  text-align: left;
+}
+.answers button:hover:enabled,
+.readingTools button[aria-pressed="true"] {
+  background: var(--jade);
+  color: white;
+}
+.readingTools {
+  margin-top: 22px;
+  justify-content: flex-end;
+}
+.readStatus {
+  margin-right: auto;
+  font-size: 13px;
+}
+.desk:has(.phoneStage) {
+  background: #e5ebe3;
+  justify-content: center;
+  padding: 18px;
+}
+.phoneStage {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.phoneStage > .dayNote {
+  max-width: 420px;
+}
+.handset {
+  width: min(100%, 398px);
+  min-height: min(690px, 88vh);
+  padding: 12px 18px 8px;
+  border: 7px solid #1c292a;
+  border-radius: 38px;
+  box-shadow: 0 15px 32px #18332d24;
+  background: #fbfbf5;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.handset:has(.appGrid) {
+  background:
+    radial-gradient(ellipse at 92% 15%, #cbe2c9, transparent 56%),
+    linear-gradient(154deg, #eceddf, #a8cfc5);
+}
+.signal {
+  font: 600 12px system-ui;
+  margin: 0 4px 12px;
+}
+.signal:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1c292a;
+  width: 78px;
+  height: 19px;
+  border-radius: 30px;
+}
+.phoneClock {
+  text-align: center;
+  margin: 16px auto 22px;
+}
+.phoneClock strong {
+  display: block;
+  font: 400 60px/1.2 system-ui;
+  letter-spacing: -3px;
+}
+.phoneClock span {
+  font-size: 14px;
+}
+.identity {
+  background: #ffffffaa;
+  border: 1px solid #ffffffaa;
+  border-radius: 20px;
+  padding: 15px 18px;
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+.identity summary {
+  font-size: 17px;
+  font-weight: bold;
+}
+.identity summary span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.identity p {
+  font-size: 14px;
+}
+.appGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 3px;
+}
+.hubBody .appGrid button {
+  color: #16392e;
+  background: transparent;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+.appGrid i {
+  display: grid;
+  place-items: center;
+  margin: auto auto 5px;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(#63c086, #289564);
+  color: white;
+  font: 600 24px system-ui;
+  box-shadow: 0 3px 5px #27433217;
+}
+.appGrid button:nth-child(2) i,
+.appGrid button:nth-child(6) i {
+  background: linear-gradient(#6aaff4, #326abb);
+}
+.appGrid button:nth-child(3) i,
+.appGrid button:nth-child(8) i {
+  background: linear-gradient(#ffbd69, #c96a25);
+}
+.appGrid button:nth-child(4) i {
+  background: linear-gradient(#44bcb0, #137671);
+}
+.appGrid button:nth-child(5) i {
+  background: linear-gradient(#ac96d9, #7561ab);
+}
+.appGrid button:nth-child(7) i {
+  background: linear-gradient(#8497a4, #475565);
+}
+.appGrid button:hover i {
+  transform: translateY(-3px);
+}
+.appGrid sup {
+  position: absolute;
+  right: 9px;
+  top: -5px;
+  border-radius: 20px;
+  background: #c64b2a;
+  color: white;
+  padding: 0 5px;
+}
+.hubBody .handset .homeKey {
+  margin: auto auto 0;
+  background: transparent;
+  width: 120px;
+  padding: 18px 0 6px;
+  border: 0;
+}
+.homeKey:after {
+  content: "";
+  height: 5px;
+  background: #213631;
+  display: block;
+  border-radius: 8px;
+}
+.hubBody .phoneBack {
+  background: none;
+  color: var(--jade);
+  text-align: left;
+  margin: 0;
+  padding: 4px;
+}
+.handset .hubTabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.handset .hubTabs button {
+  padding: 6px 0;
+  font-size: 13px;
+}
+.handset .hubActions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.settings button[aria-pressed="true"] {
+  background: var(--rust);
+}
+.largeText .desk :is(button, span, summary, p) {
+  font-size: 1.12rem;
+}
+.journey .enterNode {
+  font-size: 15px;
+  padding: 10px 3px;
+}
+@media (max-width: 800px) {
+  .planner {
+    grid-template-columns: minmax(0, 1fr) 98px;
+  }
+  .dock {
+    padding: 12px 7px;
+  }
+  .dock .hubNav button,
+  .dock .endDay {
+    font-size: 15px;
+  }
+  .planner .desk {
+    padding: 12px;
+  }
+  .desk:has(.phoneStage) {
+    padding: 6px;
+  }
+  .appGrid i {
+    width: 44px;
+    height: 44px;
+  }
+  .handset {
+    padding: 14px 9px;
+  }
+  .planner .desk .weekGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .desk > .actions > button {
+    padding: 9px;
+  }
+  .appGrid button span {
+    font-size: 12px;
+  }
+  .signal:before {
+    width: 56px;
+  }
+  .journey .memory:has(.enterNode) {
+    max-height: 29vh;
+  }
+}
+
+.appGrid svg {
+  width: 27px;
+  height: 27px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  border-radius: 0;
+}
+.phoneTip {
+  border-radius: 15px;
+  background: #ffffff70;
+  padding: 12px 14px;
+  margin: 24px 0 0;
+  font-size: 13px;
+}
+.routes button[aria-pressed="true"]:disabled {
+  color: white;
+  background: var(--jade);
+  opacity: 1;
+}
+.handset .archive {
+  margin-top: 12px;
+}
+.handset .archive summary {
+  font-size: 14px;
+}
+.handset .archive * {
+  overflow-wrap: anywhere;
+}
+.journeyLayout[hidden],
+.scriptEdit[hidden] {
+  display: none;
+}
+.journeyHead button:first-of-type {
+  margin-left: auto;
+  margin-right: 10px;
+}
+.scriptGrid {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 14px;
+}
+.scriptList,
+.scriptForm {
+  max-height: 55vh;
+  overflow: auto;
+  padding: 6px;
+}
+.scriptList button {
+  font-size: 14px;
+  text-align: left;
+  background: #edf1e9;
+  color: #194842;
+  margin: 4px 0;
+}
+.scriptList button[aria-pressed="true"] {
+  background: var(--jade);
+  color: white;
+}
+.scriptForm label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.scriptForm input,
+.scriptForm textarea {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #c1cfc9;
+  border-radius: 7px;
+  width: 100%;
+}
+.scriptForm textarea {
+  min-height: 110px;
+}
+.editBar,
+.orders {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.editBar button,
+.orders button {
+  margin: 0;
+  width: auto;
+  font-size: 14px;
+  padding: 8px 14px;
+}
+.scriptPreview,
+.orders {
+  padding: 12px;
+  border-radius: 10px;
+  background: #e6efe6;
+  margin: 10px 0;
+  color: #18443e;
+}
+.orders select,
+.orders progress {
+  flex: 1;
+  min-width: 145px;
+  font-size: 14px;
+  padding: 8px;
+}
+.orders small {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: #46635c;
+  letter-spacing: 0;
+}
+.orders strong {
+  font-size: 15px;
+}
+@media (max-width: 650px) {
+  .scriptGrid {
+    grid-template-columns: 1fr;
+  }
+  .scriptList {
+    max-height: 15vh;
+  }
+  .scriptForm {
+    max-height: 43vh;
+  }
+}
+
+.weekPlan.onDuty > :is(.presets, .planEditor, small),
+.onDuty .orders button {
+  display: none;
+}
+.onDuty .weekControls button {
+  background: #98482b;
+  color: white;
+}
+
+.journeyHead > button,
+.scriptEdit .editBar button {
+  margin: 0;
+}
+.scriptEdit {
+  text-align: left;
+}
+.scriptEdit .editBar {
+  position: sticky;
+  top: -6px;
+  padding: 8px 0;
+  background: #fbf9f0;
+  border-bottom: 1px solid #dddacf;
+  margin-bottom: 10px;
+}
+.scriptEdit .editBar p {
+  font-size: 13px;
+  margin: 0;
+  color: #42675e;
+}
+.scriptEdit .scriptForm label {
+  margin-top: 6px;
+}
+.scriptEdit .scriptForm textarea {
+  min-height: 82px;
+}
+.scriptEdit .scriptForm,
+.scriptEdit .scriptList {
+  scrollbar-width: thin;
+}
+.workshop {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.workshop .scriptList button {
+  white-space: pre-line;
+}
+.workshop .editBar button,
+.workshop .journeyHead button {
+  margin: 0;
+  width: auto;
+}
+.workshop .workNote {
+  font-size: 14px;
+  color: #825126;
+  min-height: 24px;
+}
+.worldRow,
+.worldChoice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.worldChoice {
+  background: #e8efe7;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.worldChoice button {
+  font-size: 14px;
+  padding: 4px;
+  margin: 0;
+}
+.workshop select,
+.workshop input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 7px;
+}
+.workshop label {
+  min-width: 0;
+}
+.workshop .scriptForm,
+.workshop .scriptList {
+  max-height: 54vh;
+}
+@media (max-width: 650px) {
+  .workshop .scriptList {
+    max-height: 16vh;
+  }
+  .workshop .scriptForm {
+    max-height: 42vh;
+  }
+}
+
+.create label[hidden] {
+  display: none;
+}
+.workshop .journeyHead {
+  justify-content: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.workshop .journeyHead strong {
+  margin-right: auto;
+}
+.workshop .journeyHead button {
+  font-size: 15px;
+  padding: 8px 16px;
+}
+.workshop .editBar button:not(:first-child) {
+  background: #f3f3eb;
+  color: #184941;
+  border: 1px solid #b9c9bf;
+}
+.workshop .scriptForm .editBar {
+  margin: 8px 0;
+}
+.workshop:has(.landArea) {
+  width: min(1200px, 97vw);
+  max-width: 97vw;
+}
+.workshop:has(.landArea) .scriptGrid {
+  grid-template-columns: 18% 1fr;
+}
+.landGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  align-self: start;
+  margin: 8px 0;
+}
+.landGrid button[data-cell] {
+  width: 100%;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid #0001;
+  min-height: 48px;
+  line-height: 1.25;
+  font-size: 13px;
+  color: #243f36;
+  background: #d8ead3;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.landGrid button[data-land="水面"] {
+  background: #afd6ea;
+  color: #325c77;
+}
+.landGrid button[data-land="道路"] {
+  background: #efe2be;
+}
+.landGrid button[data-land="树林"] {
+  background: #9cc6a8;
+}
+.landGrid button[data-land="商店"],
+.landGrid button[data-land="工坊"] {
+  background: #f3c698;
+}
+.landGrid button[data-land="人物"] {
+  background: #e3d3ee;
+}
+.landGrid button[data-land="地点"] {
+  background: #d6dde5;
+}
+.landGrid button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px #a34524;
+}
+.landGrid button small {
+  display: block;
+  font-size: 11px;
+  color: #8a3218;
+}
+.landArea {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+.brushes {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.brushes button,
+.landInfo button {
+  font-size: 13px;
+  width: auto;
+  margin: 0;
+  padding: 6px 8px;
+}
+.brushes button[aria-pressed="false"] {
+  background: #e8ebe4;
+  color: #244038;
+}
+.landInfo {
+  min-width: 0;
+  font-size: 14px;
+}
+.landInfo label.bindAction {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.landInfo .bindAction input {
+  width: auto;
+  order: -1;
+}
+.landInfo .editBar button {
+  font-size: 13px;
+  padding: 5px;
+}
+.landStrip {
+  margin: 4px 0 10px;
+}
+@media (max-width: 800px) {
+  .landArea {
+    grid-template-columns: 1fr;
+  }
+  .workshop:has(.landArea) .scriptGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.workshop .brushes button {
+  margin: 0;
+  padding: 7px;
+  min-height: 36px;
+  align-self: stretch;
+}
+.workshop .brushes {
+  margin: 5px 0;
+}
+.workshop .scriptList button:first-child {
+  margin-top: 0;
+}

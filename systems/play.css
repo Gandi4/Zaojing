@@ -1,0 +1,203 @@
+.desk .dayNav {
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+}
+.actions details {
+  grid-column: 1/-1;
+}
+.desk .secondary {
+  margin: 6px 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+.desk summary {
+  cursor: pointer;
+  color: var(--jade);
+}
+.desk .secondary > .actions {
+  margin-bottom: 10px;
+}
+.desk .weekGrid > div:has(button) {
+  cursor: pointer;
+  position: relative;
+  justify-content: flex-start;
+}
+.desk .weekGrid button {
+  font-size: 13px;
+  padding: 6px 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  background: transparent;
+  color: var(--jade);
+  border: 0;
+}
+.desk .weekGrid > div:has([aria-pressed="true"]) {
+  background: var(--jade);
+  color: white;
+}
+.desk .weekGrid [aria-pressed="true"],
+.desk .weekGrid > div:has([aria-pressed="true"]) span {
+  color: white;
+  outline: none;
+}
+.desk .weekGrid > div:has(button):hover {
+  border-color: #a5482b;
+}
+.journey {
+  width: min(94vw, 1020px);
+  padding: 18px;
+  border: none;
+  border-radius: 15px;
+  background: #fcfaf2;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.journey::backdrop {
+  background: #0b2926aa;
+}
+.journeyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 21px;
+}
+.journeyHead button,
+.routes button {
+  width: auto;
+  padding: 8px 15px;
+  margin: 0;
+}
+.journeyLayout {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr) 108px;
+  gap: 14px;
+  margin: 14px 0;
+}
+.routes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.routes button[aria-pressed="false"] {
+  background: #edeadd;
+  color: #445950;
+}
+.memory {
+  padding: 12px;
+  background: #f2eee1;
+  border-radius: 10px;
+  line-height: 1.75;
+  overflow: auto;
+  max-height: 58vh;
+}
+.memory select {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 6px;
+}
+.routeMap {
+  background: #e9efe7;
+  padding: 16px;
+  max-height: 58vh;
+  overflow: auto;
+  border-radius: 10px;
+  text-align: center;
+}
+.routeStep + .routeStep:before {
+  display: block;
+  content: "↓";
+  color: var(--jade);
+  font-size: 21px;
+}
+.journey .eventNode {
+  margin: 0 auto;
+  width: 80%;
+  padding: 10px;
+  font-size: 16px;
+  background: #fffef9;
+  color: var(--jade);
+  border: 1px solid #b0c3b8;
+}
+.journey .eventNode[aria-pressed="true"] {
+  border: 2px solid #af522c;
+}
+.eventNode small {
+  display: block;
+  font-size: 12px;
+  color: #6a715e;
+}
+.fork {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 12px auto 0;
+  border-top: 1px solid #91a99a;
+}
+.fork span {
+  flex: 1;
+  position: relative;
+  padding: 7px 3px;
+  margin-top: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fcfaf2;
+  color: #62685f;
+}
+.fork span:before,
+.fork:before {
+  content: "";
+  position: absolute;
+  height: 12px;
+  width: 1px;
+  background: #91a99a;
+  top: -12px;
+  left: 50%;
+}
+.fork {
+  position: relative;
+}
+.fork .taken {
+  color: white;
+  background: var(--jade);
+}
+@media (max-width: 720px) {
+  .journeyLayout {
+    display: flex;
+    flex-direction: column;
+  }
+  .routes {
+    order: -1;
+    flex-direction: row;
+  }
+  .memory {
+    max-height: 18vh;
+  }
+  .routeMap {
+    max-height: 38vh;
+  }
+  .memory select {
+    margin: 0;
+  }
+  .memory p {
+    margin: 4px 0;
+  }
+}
+
+.desk > .actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.journey .eventNode {
+  display: block;
+  margin-inline: auto;
+}
+.routeStep:has(.taken) {
+  padding-bottom: 10px;
+}
+.taken:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 10px;
+  border-left: 2px solid var(--jade);
+}

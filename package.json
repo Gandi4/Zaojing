@@ -1,0 +1,50 @@
+{
+  "name": "rivercounty",
+  "version": "1.0.0",
+  "description": "造境集 · 离线互动故事与经营游戏创作工具",
+  "main": "desktop.js",
+  "scripts": {
+    "test": "node test.js && node balance-test.js && node week-test.js && node hub-test.js && node desk-test.js && node clock-test.js && node business-test.js && node sandbox-test.js && node board-test.js && node atelier-test.js && node credit-test.js && node loom-test.js && node make-test.js && node market-test.js && node editor-mature-test.js && node editor-guard-test.js && node editor-visual-test.js && node editor-settings-nav-test.js && node editor-endings-test.js && node editor-portrait-test.js",
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64 --publish never"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.56.1",
+    "prettier": "^3.5.3"
+  },
+  "build": {
+    "appId": "game.zaojing.preview",
+    "productName": "Zaojing",
+    "files": [
+      "desktop.js",
+      "index.html",
+      "story.js",
+      "engine.js",
+      "game.js",
+      "life.js",
+      "systems/*.js",
+      "systems/*.css",
+      "systems/*.png",
+      "systems/zaojing.ico"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "systems/zaojing.ico"
+    },
+    "portable": {
+      "artifactName": "Zaojing-${version}-win-x64.exe"
+    },
+    "compression": "normal",
+    "directories": {
+      "output": "dist/release"
+    },
+    "npmRebuild": false
+  },
+  "private": true
+}

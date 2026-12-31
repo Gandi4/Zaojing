@@ -1,0 +1,1390 @@
+body:has(.atelier) {
+  width: min(96%, 1180px);
+  margin: 3vh auto;
+  background: #e9eee8;
+}
+body:has(.atelier) > :is(h1, small) {
+  display: none;
+}
+.atelier {
+  --jade: #18584f;
+  --tint: #ecf3ed;
+  color: #1b3c35;
+  background: #fffdf7;
+  padding: clamp(16px, 3vw, 42px);
+  border-radius: 18px;
+  min-height: 90vh;
+  font-size: var(--size, 17px);
+  overflow-wrap: anywhere;
+}
+.atelier * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.atelier h2 {
+  font-size: 1.65em;
+  letter-spacing: 0.05em;
+}
+.atelier h3 {
+  font-size: 1.14em;
+  margin-top: 1em;
+}
+.atelier p {
+  white-space: pre-wrap;
+}
+.atelier button,
+.atelier input,
+.atelier select,
+.atelier textarea {
+  font: inherit;
+  line-height: 1.5;
+  border-radius: 10px;
+  padding: 0.55em 0.9em;
+  margin: 0.22em 0;
+  max-width: 100%;
+}
+.atelier button {
+  width: auto;
+  display: inline-block;
+  background: var(--tint);
+  border: 1px solid #c3d6cc;
+  color: inherit;
+  white-space: normal;
+}
+.atelier :is(input, textarea, select) {
+  width: 100%;
+  color: inherit;
+  background: #ffffff90;
+  border: 1px solid #adc3ba;
+}
+.atelier button.main {
+  background: var(--jade);
+  color: white;
+}
+.atelier button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.atelier button:focus-visible {
+  outline: 3px solid #d39553;
+}
+.atelier .line,
+.atelier .head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  align-items: center;
+}
+.atelier .head {
+  border-bottom: 1px solid #bbcbbf;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+}
+.atelier .head strong {
+  margin-right: auto;
+  font-size: 1.16em;
+}
+.atelier .split,
+.atelier .grid,
+.atelier .edit {
+  display: grid;
+  gap: 1.25em;
+  grid-template-columns: 1.7fr 1fr;
+}
+.atelier .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.atelier .edit {
+  grid-template-columns: minmax(145px, 1fr) minmax(0, 2.9fr) minmax(
+      200px,
+      1.5fr
+    );
+}
+.atelier .card {
+  border: 1px solid #d9ded2;
+  border-radius: 14px;
+  padding: 1em;
+  background: #ffffff61;
+  margin-bottom: 0.65em;
+}
+.atelier .card h3 {
+  margin-top: 0;
+}
+.atelier .zjRail button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 0.5em;
+}
+.atelier .hero {
+  background: #134e45;
+  color: white;
+  border-radius: 16px;
+  padding: clamp(20px, 4vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.atelier .hero h2 {
+  font-size: 2em;
+}
+.atelier small,
+.atelier label {
+  display: block;
+  font-size: 0.88em;
+  letter-spacing: 0.02em;
+  margin: 0.4em 0;
+}
+.atelier .tag {
+  font-size: 0.84em;
+  color: #975527;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+}
+.atelier .story {
+  font-family: var(--serif);
+  font-size: 1.35em;
+  line-height: 2;
+  padding: 1em 0;
+  min-height: 8em;
+}
+.atelier .msg {
+  position: sticky;
+  bottom: 0;
+  background: #ffe7bb;
+  padding: 0.55em;
+  color: #663912;
+  border-radius: 8px;
+  z-index: 3;
+}
+.atelier textarea {
+  min-height: 7em;
+  resize: vertical;
+}
+.atelier .foot {
+  border-top: 1px solid #d7dfd2;
+  margin-top: 1.25em;
+  padding-top: 1em;
+}
+@media (max-width: 830px) {
+  .atelier .split,
+  .atelier .edit {
+    grid-template-columns: 1fr;
+  }
+  .atelier .edit > nav.zjRail button {
+    width: auto;
+    display: inline-block;
+    margin: 0.15em;
+  }
+  .atelier .head {
+    gap: 0.3em;
+  }
+  .atelier .story {
+    min-height: 0;
+  }
+}
+
+.atelier[data-theme="深色"],
+.atelier [data-theme="深色"] {
+  background: #203835;
+  color: #f8f1dd;
+  --tint: #324c47;
+  --jade: #95502b;
+}
+.atelier[data-theme="深色"] .card {
+  background: #1d302e;
+}
+.atelier[data-theme="深色"] .tag {
+  color: #f2b48c;
+}
+.atelier[data-theme="浅色"],
+.atelier [data-theme="浅色"] {
+  background: #fff;
+  color: #19364e;
+  --jade: #335778;
+  --tint: #edf4fa;
+}
+.atelier[data-layout="文字"] .story {
+  max-width: 30em;
+  line-height: 2.1;
+}
+.atelier[data-layout="经营"] .split {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 830px) {
+  .atelier[data-layout="经营"] .split {
+    grid-template-columns: 1fr;
+  }
+}
+.atelier .routeNode {
+  border-left: 4px solid var(--jade);
+  position: relative;
+}
+.atelier .routeHandle {
+  border-radius: 10px;
+  background: var(--tint);
+  padding: 0.6em 0.9em;
+  cursor: grab;
+  margin-top: 0.6em;
+}
+.atelier .routeTarget {
+  outline: 3px dashed #a7652b;
+}
+.atelier .routeNode + .routeNode {
+  margin-top: 1.6em;
+}
+.atelier button:disabled {
+  background: #e4e9e4;
+  color: #525f58;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.atelier[data-theme="深色"] :is(input, select, textarea) {
+  background: #213631;
+  color: #fff;
+  border-color: #87aa9c;
+}
+.atelier .zjRail > button {
+  min-height: 2.8em;
+}
+.atelier .head {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 2;
+  padding-block: 0.6em;
+}
+.atelier .edit > section {
+  min-width: 0;
+}
+.atelier .edit details {
+  padding: 0.8em 0;
+  border-top: 1px solid #b4c9bb;
+}
+.atelier summary {
+  cursor: pointer;
+}
+.atelier [role="status"] {
+  line-height: 1.6;
+}
+@media (max-height: 650px) {
+  .atelier .head {
+    position: static;
+  }
+}
+
+/* Work background: an optional local image shown behind the player. */
+.atelier {
+  --work-veil: rgba(255, 253, 247, 0.74);
+}
+.atelier[data-theme="深色"] {
+  --work-veil: rgba(32, 56, 53, 0.74);
+}
+.atelier[data-theme="浅色"] {
+  --work-veil: rgba(255, 255, 255, 0.7);
+}
+.atelier.has-bg {
+  background-image:
+    linear-gradient(var(--work-veil), var(--work-veil)), var(--work-bg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+.atelier .backgroundPreview {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #b4c9bb;
+  margin: 0.6em 0;
+}
+
+/* Story map: branch cards become a readable passage-to-choice-to-target map. */
+.atelier .edit.flowMode {
+  grid-template-columns: minmax(145px, 1fr) minmax(0, 5.4fr);
+}
+.atelier .flowIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75em 1em;
+  margin: 0.65em 0 0.75em;
+}
+.atelier .flowIntro p {
+  flex: 1 1 26em;
+  margin: 0;
+}
+.atelier .flowSummary {
+  flex: 0 0 auto;
+  color: #3e5a50;
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+.atelier .flowLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.9em;
+  margin: 0 0 0.75em;
+  color: #486258;
+  font-size: 0.8em;
+}
+.atelier .flowLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.atelier .flowLegend i {
+  display: inline-block;
+  width: 1.35em;
+  border-top: 3px solid #5c8377;
+  border-radius: 2px;
+}
+.atelier .flowLegend i.flowLegendBack {
+  border-top: 3px dashed #af6a38;
+}
+.atelier .flowLegend i.flowLegendDots {
+  width: 0.75em;
+  height: 0.75em;
+  border: 2px dashed #81938b;
+  border-radius: 50%;
+}
+.atelier .flowMap {
+  border: 1px solid #c7d8ce;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 1px 1px, #d7e3dc 1px, transparent 1.5px) 0 0 /
+      22px 22px,
+    #f7faf6;
+  overflow: auto;
+  padding: 0.85em;
+  max-width: 100%;
+}
+.atelier .flowCanvas {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  padding: 0.25em 0.35em 0.85em;
+}
+.atelier .flowColumns {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 4.25em;
+  min-width: max-content;
+}
+.atelier .flowColumn {
+  display: flex;
+  flex: 0 0 235px;
+  flex-direction: column;
+  gap: 1.35em;
+  width: 235px;
+}
+.atelier .flowNode {
+  position: relative;
+  border: 2px solid #b6ccc1;
+  border-radius: 14px;
+  background: #fffdf7;
+  box-shadow: 0 3px 0 #dbe5de;
+  padding: 0.8em 0.9em 0.7em;
+}
+.atelier .flowNode.current {
+  border-color: #235d52;
+  box-shadow:
+    0 0 0 3px rgba(35, 93, 82, 0.14),
+    0 3px 0 #c2d5cb;
+}
+.atelier .flowNode.orphan {
+  border-style: dashed;
+  background: #f5f7f2;
+}
+.atelier .flowNode .flowName {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #173f37;
+  font-weight: 700;
+  font-size: 1.03em;
+  line-height: 1.5;
+  text-align: left;
+}
+.atelier .flowNode .flowName:hover:not(:disabled) {
+  background: transparent;
+  color: #0b5d4d;
+  text-decoration: underline;
+}
+.atelier .flowNodeTag {
+  display: inline-block;
+  margin: 0 0 0.3em;
+  padding: 0.1em 0.45em;
+  border-radius: 999px;
+  background: #e2efe7;
+  color: #285a4f;
+  font-size: 0.74em;
+  font-weight: 600;
+}
+.atelier .flowSnippet {
+  max-height: 4.7em;
+  overflow: hidden;
+  margin: 0.35em 0 0.65em;
+  color: #4b6259;
+  font-size: 0.85em;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.atelier .flowChoice {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin-top: 0.3em;
+  padding: 0.42em 0.55em;
+  border: 1px solid #d2e0d7;
+  border-radius: 8px;
+  background: #eff5f0;
+  color: #1c473e;
+  font-size: 0.8em;
+  line-height: 1.45;
+}
+.atelier .flowChoice strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.atelier .flowChoiceTarget {
+  flex: 0 0 auto;
+  color: #406b5e;
+  white-space: nowrap;
+}
+.atelier .flowChoice.pending {
+  border-color: #e2b57e;
+  background: #fff0d8;
+  color: #754609;
+}
+.atelier .flowChoice.pending .flowChoiceTarget {
+  color: #8a490a;
+  font-weight: 700;
+}
+.atelier .flowEdgeLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.atelier .flowEdge {
+  fill: none;
+  stroke: #5c8377;
+  stroke-width: 2;
+  stroke-linecap: round;
+  marker-end: url(#flowArrow);
+}
+.atelier .flowEdge.back {
+  stroke: #af6a38;
+  stroke-dasharray: 6 5;
+  marker-end: url(#flowArrowBack);
+}
+.atelier .flowEndpoint {
+  border: 2px solid #b7aa86;
+  border-radius: 999px;
+  background: #f0e6c8;
+  color: #51452e;
+  box-shadow: 0 3px 0 #dfd3b3;
+  padding: 0.65em 1em;
+  text-align: center;
+}
+.atelier .flowEndpoint strong {
+  display: block;
+  font-size: 0.95em;
+}
+.atelier .flowEndpoint small {
+  display: block;
+  margin: 0.1em 0 0;
+  color: #64583e;
+  font-size: 0.74em;
+}
+.atelier .flowUnused {
+  margin-top: 1em;
+}
+.atelier .flowUnused > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.5em 0;
+}
+.atelier .flowEmpty {
+  padding: 1.15em 1em;
+  border: 1px dashed #a9c0b5;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #456158;
+}
+@media (max-width: 830px) {
+  .atelier .edit.flowMode {
+    grid-template-columns: 1fr;
+  }
+  .atelier .flowColumns {
+    gap: 2.6em;
+  }
+}
+
+/* Settings, recycle bin and quieter help surfaces. */
+.atelier .settingsLead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55em 1em;
+  margin: 0.2em 0 1em;
+  padding: 0.75em 1em;
+  border: 1px solid #cfddd4;
+  border-radius: 12px;
+  background: #f3f8f4;
+}
+.atelier .settingsLead p {
+  flex: 1 1 26em;
+  margin: 0;
+  color: #456157;
+  font-size: 0.9em;
+}
+.atelier .settingsState {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 0.18em 0.65em;
+  border: 1px solid #c4d7cd;
+  border-radius: 999px;
+  background: #edf5f0;
+  color: #315e51;
+  font-size: 0.8em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.atelier .settingsState.pending {
+  border-color: #ddba75;
+  background: #fff1ce;
+  color: #744a08;
+}
+.atelier .settingsMain,
+.atelier .settingsSide {
+  min-width: 0;
+  align-self: start;
+}
+.atelier .settingsMain .card,
+.atelier .settingsSide .card {
+  background: #fffdf8;
+}
+.atelier .settingsMain .card > p,
+.atelier .settingsSide .card > p {
+  max-width: 46em;
+  color: #4e655d;
+  font-size: 0.89em;
+}
+.atelier .settingsKeys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.1em 1.2em;
+  align-items: end;
+}
+.atelier .readingSample {
+  margin: 0.7em 0;
+  padding: 0.9em 1em 0.8em;
+  border: 1px solid #c5d7cd;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f6faf5, #fff9ed);
+  box-shadow: inset 0 0 0 3px #ffffff85;
+}
+.atelier .readingSample .tag {
+  display: inline-block;
+}
+.atelier .readingSample p {
+  margin: 0.45em 0 0;
+  font-family: var(--serif);
+  font-size: 1.22em;
+  line-height: 1.9;
+}
+.atelier .settingsNotes {
+  margin: 0.7em 0;
+  padding: 0.1em 0.9em;
+  border-left: 3px solid #b6cdc1;
+}
+.atelier .settingsNotes p {
+  margin: 0.55em 0;
+  font-size: 0.9em;
+  line-height: 1.7;
+}
+.atelier .advancedOptions {
+  margin-top: 0.8em;
+  padding-top: 0.75em;
+  border-top: 1px dashed #bdcfc5;
+}
+.atelier .advancedOptions > summary {
+  font-weight: 600;
+  color: #1e493f;
+}
+.atelier .settingsActions {
+  justify-content: flex-end;
+  gap: 0.6em;
+  margin-top: 1.2em;
+  padding-top: 0.9em;
+  border-top: 1px solid #d4dfd6;
+}
+.atelier .settingsActions button:first-child {
+  margin-right: auto;
+}
+.atelier > .trashBox {
+  margin-top: 1.4em;
+  padding: 0.8em 1em;
+  border: 1px solid #cddad1;
+  border-radius: 14px;
+  background: #f7f9f5;
+}
+.atelier > .trashBox > summary {
+  cursor: pointer;
+  color: #1d453c;
+  font-weight: 600;
+}
+.atelier > .trashBox > summary:hover {
+  color: #0d5b4e;
+}
+.atelier > .trashBox > small {
+  margin-top: 0.5em;
+  font-size: 0.85em;
+  color: #52665d;
+}
+.atelier > .trashBox .card {
+  margin-top: 0.65em;
+  margin-bottom: 0;
+  background: #fffdf7;
+}
+@media (max-width: 830px) {
+  .atelier .settingsKeys {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Persistent ending gallery. */
+.atelier .endingSummary {
+  margin: 0.7em 0 0.25em;
+  padding: 0.55em 0.75em;
+  border: 1px solid #c7dbd0;
+  border-radius: 10px;
+  background: #eef6f0;
+  color: #234e43;
+  font-size: 0.9em;
+}
+.atelier .endingGallery {
+  margin: 0.8em 0 0.4em;
+  padding-top: 0.65em;
+  border-top: 1px solid #d1ded5;
+}
+.atelier .endingGallery > summary {
+  cursor: pointer;
+  color: #1e4c41;
+  font-weight: 600;
+}
+.atelier .endingGallery[open] > summary {
+  margin-bottom: 0.45em;
+}
+.atelier .endingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25em 0.8em;
+  margin: 0.3em 0;
+  padding: 0.42em 0.65em;
+  border: 1px solid #d5e1d8;
+  border-radius: 9px;
+  background: #f5f8f4;
+}
+.atelier .endingRow strong {
+  color: #204c40;
+}
+.atelier .endingRow small {
+  margin: 0;
+  color: #61756a;
+  font-size: 0.78em;
+}
+
+/* Character pictures in the editor and beside spoken dialogue. */
+.atelier .portraitPreview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 260px;
+  margin: 0.6em 0;
+  object-fit: contain;
+  border: 1px solid #c5d6cc;
+  border-radius: 14px;
+  background: #f5f8f3;
+}
+.atelier .characterPortrait {
+  float: right;
+  width: min(32%, 220px);
+  min-width: 112px;
+  margin: 0.15em 0 0.9em 1.2em;
+  padding: 0.35em;
+  border: 1px solid #c5d6cc;
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 4px 0 #d9e4dc;
+}
+.atelier .characterPortrait img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.atelier.has-bg .characterPortrait {
+  background: rgba(255, 253, 248, 0.86);
+}
+@media (max-width: 700px) {
+  .atelier .characterPortrait {
+    width: 42%;
+    min-width: 0;
+    margin-left: 0.7em;
+  }
+}
+
+.atelier .marketArt {
+  width:100%; max-width:680px; margin:0 auto 1rem; aspect-ratio:1.74;
+  border-radius:16px; overflow:hidden; background:url("./market.png") left top / 201% 230% no-repeat;
+  box-shadow:0 5px 16px #45230720;display:flex;align-items:flex-end;
+  color:white;font:bold 1.45rem "STKaiti","KaiTi",serif;letter-spacing:.12em;
+  box-sizing:border-box;
+}
+.atelier .marketArt:not(:empty){padding:0 0 1rem 1.3rem;box-shadow:inset 0 -5rem 4rem -2.2rem #301c0be0;text-shadow:0 2px 5px #301c0b}
+.atelier .art-market{background-position:right top}
+.atelier .art-he,.atelier .art-man{aspect-ratio:1.35;background-size:201% 179%;background-position:left bottom;max-width:460px}
+.atelier .art-man{background-position:right bottom}
+
+.atelier .rainArt{width:100%;max-width:630px;margin:0 auto 1rem;aspect-ratio:1.5;border-radius:16px;overflow:hidden;background:url("./rain.png") left top/201.5% 202% no-repeat;box-shadow:0 6px 18px #10284429;display:flex;align-items:flex-end;color:#fff6df;font:600 1.55rem "STKaiti","KaiTi",serif;letter-spacing:.1em;box-sizing:border-box}
+.atelier .rainArt:not(:empty){padding:0 0 1rem 1.2rem;box-shadow:inset 0 -5rem 4rem -2rem #071931ed;text-shadow:0 2px 4px #071931}
+.atelier .rain-qing{background-position:right top}
+.atelier .rain-stay{background-position:left bottom}
+.atelier .rain-go{background-position:right bottom}
+.atelier .endingGallery .rainArt{margin-top:1em}
+
+.atelier .zjLandscape{display:block;width:100%;max-width:660px;margin:0 auto 1rem;border-radius:15px;box-shadow:0 5px 16px #233e4921;object-fit:contain}
+.atelier div.zjLandscape{aspect-ratio:1.5;background:url("./journey-art.png") left top/201% 201.5% no-repeat}
+.atelier img.zjLandscape{max-height:58vh}
+.atelier .zj-train{background-position:right top!important}
+.atelier .zj-ferry{background-position:left bottom!important}
+.atelier .zj-stars{background-position:right bottom!important}
+.atelier .zjSwatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr));gap:8px;margin:12px 0}
+.atelier .zjSwatches button{display:block;margin:0;padding:4px 4px 7px;min-width:0;border-radius:12px;font-size:.9em}
+.atelier .zjSwatches .zjLandscape{margin:0 0 5px;border-radius:9px;box-shadow:none}
+.atelier .zjSwatches button[aria-pressed=true]{background:#225952;color:white;box-shadow:0 3px 9px #153f3738}
+.atelier .zjArtActions{display:flex;gap:6px;flex-wrap:wrap}
+.atelier .zjArtPreview{margin-top:10px;font-size:.9em;line-height:2}
+.atelier .zjArtPreview .zjLandscape{margin:5px auto}
+.atelier div.zj-cape,.atelier div.zj-loft,.atelier div.zj-sail,.atelier div.zj-beacon{background-image:url("./coast.png")}
+.atelier div.zj-loft{background-position:right top}
+.atelier div.zj-sail{background-position:left bottom}
+.atelier div.zj-beacon{background-position:right bottom}
+.atelier .zjBookCover{max-width:540px;margin:12px auto;overflow:hidden;border-radius:14px}
+.atelier .zjBookCover>*{margin:0 auto;max-height:42vh}
+.atelier .zjBookCover div.zjLandscape,.atelier .zjBookCover div.rainArt{max-height:none}
+.atelier .zjShareMeter progress{display:block;width:100%;height:10px;margin:18px 0 4px;accent-color:#256557}
+.atelier .zjEndingPicture{max-width:590px;margin:14px auto 10px}.atelier .endingGallery .zjEndingPicture{max-width:390px}.atelier .zjEndingPicture img.zjLandscape{max-height:44vh}
+
+/* Shared controls for the library, editor and reader. */
+.atelier {
+  --control-edge: color-mix(in srgb,var(--jade) 25%,var(--tint));
+  --control-hover: color-mix(in srgb,var(--jade) 10%,var(--tint));
+  --control-gap: .5rem;
+  --danger: #9c382b;
+  --danger-bg: #fff6f2;
+  --disabled-ink:#65716c;
+  --disabled-fill:#e9ede9;
+  --focus:#b76a18;
+  --selected-ink:var(--jade);
+}
+.atelier[data-theme="深色"], .atelier [data-theme="深色"] {
+  --control-edge:#64817a;
+  --control-hover:#415f57;
+  --disabled-ink:#a4b5b0;
+  --disabled-fill:#273e39;
+  --danger:#ffc5b9;
+  --danger-bg:#543633;
+  --focus:#ffd39c;
+  --selected-ink:#ffca99;
+}
+.atelier button {
+  font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  font-size:1em;
+  font-weight:500;
+  letter-spacing:.01em;
+  line-height:1.45;
+  min-height:max(42px,2.55em);
+  padding:.48em .86em;
+  border-radius:10px;
+  border:1px solid var(--control-edge);
+  background:var(--tint);
+  color:inherit;
+  text-align:center;
+  vertical-align:middle;
+  cursor:pointer;
+  margin:.25rem 0;
+  overflow-wrap:anywhere;
+  box-shadow:none;
+  transition:background-color .14s,border-color .14s,box-shadow .14s;
+}
+.atelier button:has(+ button) {
+  margin-inline-end:var(--control-gap);
+  max-width:calc(100% - var(--control-gap));
+}
+.atelier :is(.line,.head,.zjRail,.zjSwatches,.zjArtActions,.hero,.settingsActions,.createGrid>.card) > button {
+  margin-inline:0;
+  max-width:100%;
+}
+.atelier :is(.line,.head,.zjArtActions) {gap:var(--control-gap)}
+.atelier :is(.line,.head,.zjArtActions) > button {margin-block:0}
+.atelier .line {margin-block:.5rem}
+.atelier button:hover:enabled {
+  background:var(--control-hover);
+  border-color:var(--selected-ink);
+  color:inherit;
+}
+.atelier button.main {
+  color:white;
+  background:var(--jade);
+  border-color:var(--jade);
+  font-weight:600;
+}
+.atelier button.main:hover:enabled {
+  background:color-mix(in srgb,var(--jade) 86%,black);
+  border-color:transparent;
+  color:white;
+}
+.atelier button.main[aria-pressed=true] {
+  color:var(--selected-ink);
+  background:var(--control-hover);
+  border-color:var(--selected-ink);
+  box-shadow:inset 0 -3px var(--selected-ink);
+}
+.atelier nav.zjRail button[aria-pressed=true] {
+  box-shadow:inset 4px 0 var(--selected-ink);
+}
+.atelier .hero button {
+  background:#ffffff12;
+  color:#fff;
+  border-color:#ffffff75;
+}
+.atelier .hero button:hover:enabled {background:#ffffff2a;border-color:white;color:white}
+.atelier .hero button.main {background:#f5e2ae;border-color:#f5e2ae;color:#163e36}
+.atelier .hero button.main:hover:enabled {background:#fff2d2;color:#163e36}
+.atelier button.danger:enabled {
+  background:var(--danger-bg);
+  color:var(--danger);
+  border-color:color-mix(in srgb,var(--danger) 40%,var(--danger-bg));
+}
+.atelier button.danger:hover:enabled {border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.atelier button:disabled,.atelier button.main:disabled {
+  color:var(--disabled-ink);
+  background:var(--disabled-fill);
+  border-color:transparent;
+  box-shadow:none;
+  cursor:not-allowed;
+}
+.atelier button:active:enabled {filter:brightness(.91)}
+.atelier :is(button,input,textarea,select,summary):focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:2px;
+}
+.atelier :is(input,textarea,select,button,summary) {scroll-margin-block:9rem 3rem}
+.atelier .zjRail > button {min-height:max(42px,2.55em);margin-block:0 var(--control-gap)}
+.atelier .zjRail button {text-align:start}
+.atelier .head strong {flex:1 1 6em}
+.atelier .head .saved {font-size:.82em}
+.atelier .head:has(.saved) small:last-child {flex-basis:100%;margin:.1em 0;font-size:.78em}
+.atelier .itemTabs {padding-bottom:.8em;border-bottom:1px solid var(--control-edge)}
+.atelier .edit aside > button {display:block;width:100%;margin:0 0 var(--control-gap);max-width:100%}
+.atelier .zjSwatches button[aria-pressed=true]:hover:enabled {color:white;background:var(--jade)}
+.atelier .zjSwatches button[aria-pressed=true] {background:var(--jade);color:white;border-color:var(--jade)}
+.atelier .createGrid {grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.atelier :is(.createGrid,.bookGrid) > .card {
+  display:flex;flex-direction:column;align-items:stretch;
+  margin:0;padding:.85em;
+}
+.atelier .createGrid :is(.marketArt,.zjLandscape) {aspect-ratio:1.5;border-radius:10px;margin-bottom:1em}
+.atelier .createGrid .marketArt {background-size:201% 232%;font-size:inherit}
+.atelier :is(.createGrid,.bookGrid) h3 {margin:0 0 .45em}
+.atelier :is(.createGrid,.bookGrid) p {margin:0 0 1em;line-height:1.7}
+.atelier :is(.createGrid,.bookGrid) > .card > button {width:100%;margin:auto 0 0}
+.atelier .bookGrid .zjBookCover {width:100%;margin:0 auto .85em}
+.atelier .createGrid + small {margin:1em 0;line-height:1.7}
+.atelier .hero > button {width:100%}
+.atelier .hero + div > .card > button {width:100%;margin-bottom:0}
+.atelier .edit nav.zjRail {display:flex;flex-direction:column;align-items:stretch}
+.atelier .edit nav.zjRail > button {margin:0 0 var(--control-gap);width:100%}
+@media(max-width:1000px) {
+  .atelier .createGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:830px) {
+  .atelier .edit nav.zjRail {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--control-gap)}
+  .atelier .edit nav.zjRail > :is(label,.lookup,button:not([aria-pressed])) {grid-column:1/-1}
+  .atelier .edit nav.zjRail > button {text-align:center;margin:0;padding-inline:.4em}
+  .atelier .edit nav.zjRail .lookup:empty {display:none}
+  .atelier .head {position:static}
+  .atelier :is(button,textarea,input,select,summary) {scroll-margin-block:2em}
+  .atelier .head:has(.saved) small:last-child {display:none}
+  .atelier .head:has(.saved) .saved {margin-left:auto}
+  .atelier .head:has(.saved) button[data-history=undo] {margin-left:0}
+  .atelier .zjArtActions > button {flex:1 1 7em}
+}
+@media(max-width:540px) {
+  .atelier .createGrid {gap:.6rem}
+  .atelier .createGrid>.card {padding:.55em}
+  .atelier .createGrid h3 {font-size:1em}
+  .atelier .createGrid button {padding-inline:.36em}
+  .atelier .createGrid p {font-size:.88em}
+}
+@media(max-width:390px) {
+  .atelier .createGrid {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce) { .atelier button {transition:none} }
+.atelier .zjUtilities {display:grid;gap:var(--control-gap);grid-column:1/-1}
+.atelier .zjUtilities button {margin:0;max-width:100%;width:100%}
+.atelier .zjItemTools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.atelier .zjItemTools button {padding-inline:.35em}
+.atelier .head:has(.saved) button {white-space:normal}
+@media(max-width:830px) {
+  .atelier .zjUtilities {grid-template-columns:repeat(auto-fit,minmax(min(6em,100%),1fr))}
+  .atelier .zjUtilities button {padding-inline:.24em;text-align:center}
+  .atelier .head:has(.saved) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .atelier .head:has(.saved) strong {grid-column:span 2}
+  .atelier .head:has(.saved) button {padding-inline:.25em}
+  .atelier .head:has(.saved) .saved {text-align:right}
+  .atelier .edit nav.zjRail > button[aria-pressed] {padding-inline:.12em}
+}
+@media(max-width:405px) {
+  .atelier .edit nav.zjRail {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.atelier .homeLinks .homeLink {display:grid;grid-template-columns:minmax(6.6em,1fr) 1.8fr;gap:.8em;align-items:center}
+.atelier .hero + .homeLinks .homeLink > button {margin:0;padding-inline:.4em}
+.atelier .homeLink small {margin:0;line-height:1.6}
+.atelier .homeLinks .card:last-child {margin-bottom:0}
+.atelier .hero {padding:clamp(18px,2.6vw,36px)}
+.atelier .hero h2 {margin:.12em 0}
+.atelier .hero p {margin:.6em 0}
+@media (max-width:410px) {
+  .atelier .homeLinks .homeLink {grid-template-columns:1fr}
+}
+.atelier .hero {--focus:#ffe296}
+.atelier button.main[aria-pressed=true]:hover:enabled {
+  background:color-mix(in srgb,var(--control-hover) 90%,var(--selected-ink));
+  color:var(--selected-ink);
+  border-color:var(--selected-ink);
+}
+.atelier button[aria-pressed=false]:not(.main):hover:enabled {
+  background:#fff9e9;
+  border-color:#ae8951;
+  color:var(--selected-ink);
+}
+.atelier[data-theme="深色"] button:not(.main):not([aria-pressed=true]):not(.danger):hover:enabled,
+.atelier [data-theme="深色"] button:not(.main):not([aria-pressed=true]):not(.danger):hover:enabled {
+  background:#415f57;
+  color:#fff;
+}
+
+.atelier .zjArtActions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.45em),1fr))}
+.atelier .zjArtActions button {padding-inline:.32em;margin:0;max-width:100%;width:100%}
+
+@media(max-width:830px) {
+  .atelier .zjArtActions {grid-template-columns:1fr}
+}
+.atelier .summerCover{width:100%;display:block;aspect-ratio:1.5;object-fit:cover;border-radius:14px;margin:0 0 1em}
+.atelier .summerStart{grid-template-columns:1.1fr 1fr;align-items:start}
+.atelier .summerFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em .8em;align-items:end}
+.atelier .summerFields button{margin-bottom:.62em}
+.atelier .summerSummary{padding:.85em 1em;background:#f7edda;color:#68451f;border-radius:10px;line-height:1.65}
+.atelier .summerStart :is(.summerChoices,section .card){display:grid;gap:.35em}
+.atelier .summerStart button{width:100%;max-width:100%;margin:0}
+.atelier .summerChoices small{margin:0 0 .7em}
+.atelier .bookGrid .summerCover~button{margin-top:.45em}
+@media(max-width:830px){.atelier .summerStart{grid-template-columns:1fr}.atelier .summerStart .summerCover{max-height:34vh}}
+@media(max-width:400px){.atelier .summerFields{grid-template-columns:1fr}}
+
+/* Seven-day planner */
+.planner .weekPlan{container-type:inline-size;color:#193e36;text-align:left;--leaf:#18584f;--paper:#fffdf8;--edge:#cddcd2}
+.planner .weekPlan :is(.weekHeading,.planHeading,.activityTools){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.weekHeading{justify-content:space-between;margin:20px 0 10px}
+.weekHeading strong{font-size:1.18em}
+.weekHeading span,.planHeading span{font-size:.9em;font-weight:600;border-radius:10px;padding:5px 10px;background:#e3efe6;color:#18584f}
+.planner .weekPlan :is(.presets,.weekGrid,.planEditor,.weekControls) button,.planner .weekPlan .planUndo,.planner .weekModes button{
+  font:500 15px/1.4 "Microsoft YaHei UI",sans-serif;min-height:40px;padding:7px 11px;width:auto;margin:0;border-radius:10px;box-shadow:none;border:1px solid #c5d8cd;background:#f4f8f3;color:#184c42;white-space:normal;overflow-wrap:anywhere}
+.planner .weekModes{padding:5px;border-radius:14px;background:#e2ebe3;gap:5px}
+.planner .weekModes button{flex:1 1 0;border-color:transparent;background:transparent}
+.planner .weekModes button[aria-pressed=true],.planner .weekPlan .weekControls button:first-child,.planner .weekPlan .weekGrid .isEditing button{background:#18584f;color:white;border-color:#18584f;font-weight:600}
+.planner .weekPlan .weekGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.planner .weekGrid>div{border-radius:12px;border:1px solid var(--edge);padding:10px 4px 5px;gap:4px;background:var(--paper);min-width:0;overflow-wrap:anywhere;cursor:pointer}
+.planner .weekGrid strong{font-size:14px}
+.planner .weekGrid time{font:600 16px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.planner .weekGrid span{color:#526b62;font-size:12px;margin:2px 0 5px}
+.planner .weekGrid .today span{color:#914014;font-weight:700}
+.planner .weekGrid .done{background:#eceee8;cursor:default}
+.planner .weekGrid .isEditing{background:#e2f0e7;border-color:#18584f;box-shadow:inset 0 3px #18584f}
+.planner .weekPlan .weekGrid button{font-size:13px;padding:6px 2px;width:100%;min-width:0;outline:none;margin-top:auto}
+.planner .weekPlan .planEditor{border:1px solid var(--edge);border-radius:15px;padding:clamp(10px,2cqi,20px);background:#f2f6ef;margin:14px 0}
+.planHeading strong{font-size:1.1em;margin-right:auto}
+.planHeading span.over,.planner .planStack .planLine.over{background:#fff0dd;color:#873415;border-color:#cf875f}
+.planner .planMeter{height:14px;margin:10px 0}
+.planner .planEmpty{margin:14px 0;color:#51695d;font-size:15px;line-height:1.7}
+.planner .weekPlan .planStack .planLine{gap:9px;margin:10px 0;padding:10px;border-radius:12px}
+.planner .weekPlan .planStack .finished{background:#e8eee7}
+.activityName{display:grid;gap:3px;flex:1 1 105px;overflow-wrap:anywhere}
+.activityName small{font-variant-numeric:tabular-nums}
+.planner .weekPlan .planLine select{min-width:0;max-width:100%;width:auto;min-height:40px;background:white;color:#193e36;border:1px solid #b8cfc1;border-radius:9px;padding:6px}
+.planner .weekPlan .planLine .activityTools{margin-left:auto;gap:6px}
+.planner .weekPlan .activityTools button{min-width:40px;flex:none}
+.planner .weekPlan .planEditor button.removeActivity{color:#963b2c;background:#fff5ef;border-color:#e7c5b8}
+.planner .weekPlan .addActivity{gap:8px;margin-top:12px}
+.planner .addActivity select{flex:2 1 170px}
+.planner .weekPlan .addActivity button{flex:1 1 auto}
+.planner .weekPlan .dayNote{padding:10px 13px;border-left:3px solid var(--leaf);background:#edf3ed;line-height:1.6;color:#24483e}
+.planner .weekPlan.weekRunning .planGrip{cursor:default;opacity:.45}
+.planner .weekPlan.weekRunning .weekControls button:first-child{background:#974129;border-color:#974129}
+.planner :is(.weekModes,.weekPlan) button:enabled:hover{filter:brightness(.94);border-color:#577f71}
+.planner .weekPlan :is(.weekGrid,.planEditor,.weekControls,.presets) button:disabled{background:#e2e7e2;color:#606c65;border-color:transparent;opacity:1;cursor:not-allowed}
+.planner .weekPlan :is(button,select):focus-visible,.planner .weekModes button:focus-visible{outline:3px solid #a9591f;outline-offset:2px}
+@container(max-width:625px){
+  .planner .weekPlan .weekGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .planner .weekPlan .addActivity select{flex-basis:100%}
+  .planner .weekPlan .weekControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .planner .weekPlan .weekControls button:only-child{grid-column:1/-1}
+  .planner .weekPlan .planLine .activityTools{width:100%;justify-content:flex-end}
+  .planner .weekPlan .planLine .activityTools button:last-child{margin-left:auto}
+}
+@container(max-width:330px){.planner .weekPlan .weekGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The reading room and author's desk */
+.atelier:is(.writingRoom,.writingEditor,.detailRoom,.revisionRoom,.shelfRoom) {
+  --paper-shadow:0 6px 20px #43351b09,0 1px 2px #23423208;
+  background:#faf8f0;
+  box-shadow:0 10px 48px #1d433311;
+}
+.atelier:is(.writingRoom,.writingEditor,.detailRoom,.revisionRoom,.shelfRoom) .head{
+  background:#faf8f0f7;
+  border-color:#d3dacc;
+  backdrop-filter:blur(14px);
+}
+.atelier .writingHero,.atelier .authorDesk h3 {
+  background:linear-gradient(90deg,#092d2ae8, #0c332e70 45%,transparent 83%),url("./writing-desk.png") center/cover;
+  color:#fff9e6;
+}
+.atelier .writingHero {
+  border-radius:18px;
+  padding:clamp(22px,4vw,48px);
+  min-height:clamp(168px,20vw,242px);
+  display:flex;flex-direction:column;justify-content:center;
+  margin-bottom:1.35em;
+  box-shadow:0 8px 22px #15372e1c;
+}
+.atelier .writingHero small {color:#ecd3a2;letter-spacing:.15em;font-size:.8em;margin:0}
+.atelier .writingHero h2,.atelier .authorDesk h3,.atelier .bookDetail>.card>h3,.atelier .reviseLayout .card:last-child h3 {
+  font-family:"STZhongsong","Songti SC","SimSun",serif;letter-spacing:.06em
+}
+.atelier .writingHero h2 {margin:.4em 0;font-size:clamp(1.55em,3vw,2.15em);text-shadow:0 1px 8px #10221988}
+.atelier .writingHero p {margin:0;line-height:1.7;color:#fff6e3}
+.atelier :is(.createGrid,.bookGrid,.bookDetail,.reviseLayout)>.card,
+.atelier .draftTile,.atelier.writingEditor .edit .card{
+  background:#fffefa;border:1px solid #e2e2d6;border-radius:16px;box-shadow:var(--paper-shadow)
+}
+.atelier :is(.bookGrid,.createGrid)>.card:focus-within{border-color:#608476}
+.atelier .bookGrid>.card>.tag{margin-block:.45em}
+.atelier .draftTile{display:flow-root;padding:1.15em}
+.atelier .draftTile .zjBookCover{float:right;width:clamp(135px,22%,210px);margin:0 0 .4em 1em}
+.atelier .draftTile h3{margin-bottom:.3em}
+.atelier .draftTile small{margin-bottom:.85em}
+.atelier .bookDetail,.atelier .reviseLayout {grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start}
+.atelier .bookDetail>.card{padding:clamp(16px,2.1vw,30px)}
+.atelier .bookDetail>.card>h3{font-size:1.6em;margin:.55em 0}
+.atelier .bookDetail>.card>p{line-height:1.85}
+.atelier .bookDetail .zjBookCover {max-width:none}
+.atelier .bookDetail .zjBookCover>*{margin-block:0}
+.atelier .bookDetail>.zjRail{padding:1.1em;border-radius:16px;background:#eaf1e9;border:1px solid #d2e1d4}
+.atelier .bookDetail>.zjRail>h3{margin:0 0 .4em}
+.atelier .bookDetail .zjRail small{margin:.4em 0 .85em;line-height:1.6}
+.atelier .bookDetail .zjRail button{text-align:center}
+.atelier .authorDesk{margin:1em -.5em -.5em;border-radius:14px;background:#fffdf7;padding:.8em;box-shadow:var(--paper-shadow)}
+.atelier .authorDesk h3{margin:-.7em -.7em .7em;border-radius:13px 13px 0 0;padding:1.35em .8em;text-shadow:0 1px 5px #102219}
+.atelier .authorDesk button{margin:0 0 .48em;max-width:100%}
+.atelier .authorDesk small:last-child{margin-bottom:0}
+.atelier .authorStrip{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.55em;padding:.8em 1em;
+  background:var(--tint);border-radius:14px;border-inline-start:4px solid #b87d39;margin-bottom:1.2em
+}
+.atelier .authorStrip>div{flex:1 1 220px}
+.atelier .authorStrip small{margin:.2em 0 0}
+.atelier .authorStrip button{margin:0}
+.atelier .reviseLayout textarea{min-height:10em}
+.atelier .reviseLayout .card:last-child{position:sticky;top:6em;background:#fffdfa}
+.atelier .reviseLayout .tag{margin-bottom:1em}
+.atelier .sampleText{font-size:1.1em;line-height:1.95}
+.atelier .sampleOption{background:#ebf3ed;border-radius:10px;padding:.8em 1em;margin:.5em 0;color:#18584f}
+.atelier.writingEditor .edit>nav,.atelier.writingEditor .edit>aside {
+  border-radius:15px;background:#eef2e9;padding:.8em;align-self:start;border:1px solid #dce4d8
+}
+.atelier.writingEditor .edit>nav button:not(.main):not(:hover){background:#fffefa;border-color:#d5dfd4}
+.atelier.writingEditor .edit>nav label:first-child{margin-top:0}
+.atelier.writingEditor .edit textarea{background:#fffefa;line-height:1.85;padding:1em}
+.atelier .readingSpread{align-items:start}
+.atelier .readingSpread .story{padding:.45em 0;min-height:0;margin:0 auto}
+.atelier .readingSpread .story p{margin:.25em 0 .65em;line-height:inherit}
+.atelier .readingSpread .zjRail{padding:1.05em;border-radius:16px;background:color-mix(in srgb,var(--tint) 80%,transparent);border:1px solid var(--control-edge)}
+.atelier .readingSpread .zjRail h3 {margin:0 0 .85em}
+.atelier .readingSpread .zjRail button:last-child{margin-bottom:0}
+.atelier .readingSpread .zjRail button{padding:.78em 1em}
+.atelier .readingSpread .tag{display:inline-block;padding:.3em .8em;background:var(--tint);border-radius:8px}
+.atelier .readingSpread :is(.zjLandscape,.rainArt,.marketArt){box-shadow:0 9px 26px #1429191c}
+@media(max-width:830px){
+  .atelier .bookDetail,.atelier .reviseLayout{grid-template-columns:1fr}
+  .atelier .reviseLayout .card:last-child{position:static}
+  .atelier .authorStrip>div{flex-basis:100%}
+  .atelier .authorStrip button{flex:1 1 8em}
+  .atelier .writingHero{background-position:38% center;background-image:linear-gradient(90deg,#08271fe8,#08271f80 65%,#08271f1a),url("./writing-desk.png")}
+  .atelier .bookDetail>.card>h3{font-size:1.32em}
+  .atelier .readingSpread{gap:.5em}
+  .atelier .draftTile .zjBookCover{float:none;width:100%;margin:0 auto}
+  .atelier.writingEditor .edit>nav{padding:.6em}
+}
+@media(min-width:831px) and (max-width:1040px){
+  .atelier.writingEditor .edit:not(.flowMode){grid-template-columns:150px minmax(0,1fr) 194px;gap:.75em}
+}
+@media(min-width:831px) and (min-height:680px){
+  .atelier .readingSpread .zjRail{position:sticky;top:7em}
+}
+.atelier .bookDetail>.endingGallery {grid-column:1/-1}
+.atelier .bookDetail .authorDesk button{width:100%;max-width:100%;margin-inline:0}
+.atelier .authorStrip button:has(+button){margin-inline:0;max-width:100%}
+.atelier .readingSpread .zjRail button:has(+button){margin-inline:0;max-width:100%}
+@media(max-width:830px){
+  .atelier .bookDetail>.card{margin-bottom:0}
+  .atelier .bookDetail .zjBookCover {max-width:420px}
+  .atelier .bookDetail .zjBookCover img{max-height:33vh}
+}
+
+/* Brief visual feedback, independent of story timing. */
+@keyframes zjPaperIn {
+  from { opacity:.6; transform:translateY(4px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.zjStill) .planner .eventCard .dialogue,
+  html:not(.zjStill) .atelier .msg,
+  html:not(.zjStill) .atelier .endingGallery[open]>.endingRow {
+    animation:zjPaperIn 180ms ease-out;
+  }
+  html:not(.zjStill) .atelier :is(.createGrid,.bookGrid)>.card {
+    transition:transform 160ms ease-out,box-shadow 160ms ease-out,border-color 160ms ease-out;
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html:not(.zjStill) .atelier :is(.createGrid,.bookGrid)>.card:hover {
+    transform:translateY(-2px);
+    box-shadow:0 9px 22px #18372d15;
+    border-color:#a1beac;
+  }
+}
+html.zjStill .atelier button {transition:none}
+
+.planner .weekPlan .summerWeek{
+  background:linear-gradient(90deg,#082e30ce,transparent 72%),url("./week-sunset.png") center 54%/cover;
+  padding:18px 22px;min-height:clamp(112px,20cqi,172px);
+  border-radius:16px;box-shadow:0 6px 16px #173a3315;
+  flex-direction:column;align-items:flex-start;justify-content:center;color:#fff7da
+}
+.planner .summerWeek strong{font:600 24px "STZhongsong","SimSun",serif;letter-spacing:.1em;color:#fff8df}
+.planner .summerWeek span{background:#112d2dcc;color:#fce1a2;border:1px solid #ffffff45}
+.planner .weekPlan .weekCaution{padding:9px 13px;border-radius:9px;background:#fff0d8;color:#843913;margin:9px 0;font-size:14px;line-height:1.65}
+.planner .weekGrid .needsReview{border-color:#bd6934}
+.planner .weekGrid .needsReview small{color:#943b10;background:#ffedd2;border-radius:6px;padding:3px 0;font-weight:600}
+.planner .weekPlan .energyOutlook{display:block;line-height:1.65;margin:6px 0;color:#225c50}
+.planner .weekPlan .copyDays{margin-top:12px;border-top:1px solid #cbdbd0;padding-top:10px}
+.planner .copyDays summary{color:#18584f;cursor:pointer;font-weight:600;padding:6px 0}
+.planner .copyDays .copyTargets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:8px;margin:12px 0}
+.planner .weekPlan .planEditor .copyDays button[aria-pressed=true]{background:#d8ece1;border-color:#246858;box-shadow:inset 0 -3px #246858}
+.planner .weekPlan .planEditor .copyDays>button:enabled{background:#18584f;color:#fff;width:100%}
+.planner .weekPlan.weekRunning .copyDays{display:none}
+
+/* Platform landing, catalog and shared progress cards */
+.atelier.portalRoom,.atelier.shelfRoom{
+  background:#faf8f0;
+  --paper-shadow:0 6px 20px #43351b09,0 1px 2px #23423208;
+  box-shadow:0 10px 48px #1d433311;
+}
+.atelier.portalRoom .head{background:#faf8f0f7;backdrop-filter:blur(14px)}
+.atelier .portalHero{
+  min-height:clamp(215px,26vw,320px);
+  padding:clamp(24px,4vw,46px);
+  background:linear-gradient(90deg,#00241eda,transparent 70%),url("./portal.png") center/cover;
+  box-shadow:0 10px 24px #14291a18;
+  gap:.6em;margin-bottom:1.2em
+}
+.atelier .portalHero small{color:#f4d897;letter-spacing:.12em}
+.atelier .portalHero h2{font:600 clamp(1.4em,3vw,2.15em)/1.35 "STZhongsong","SimSun",serif;color:#fff7e2;text-shadow:0 2px 9px #15261e88}
+.atelier .portalHero .line button{min-width:7em}
+.atelier :is(.portalPair,.portalPicks,.shelfSearch){display:grid;gap:1em}
+.atelier .portalPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.atelier .portalPicks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.atelier .portalHeading{display:flex;justify-content:space-between;align-items:center;gap:.65em;margin:1.35em 0 .7em}
+.atelier .portalHeading h3{margin:0;letter-spacing:.06em}
+.atelier :is(.portalTile,.portalPicks .card,.pauseRoom .card){
+  background:#fffefa;box-shadow:var(--paper-shadow);border:1px solid #dfdfd0;
+  border-radius:16px;margin:0;padding:.8em;
+}
+.atelier .portalTile{display:grid;grid-template-columns:minmax(95px,32%) 1fr;gap:1em;align-items:center}
+.atelier .shelfPicture{position:relative;overflow:hidden;border-radius:11px;aspect-ratio:1.5;width:100%;background:#e6eadd}
+.atelier .shelfPicture :is(.zjBookCover,.zjLandscape,.rainArt,.marketArt,.summerCover){
+  display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;object-fit:cover;box-shadow:none
+}
+.atelier .bookGrid .shelfPicture .zjBookCover{margin:0}
+.atelier .shelfPicture .marketArt{background-size:201% 232%}
+.atelier .portalCopy h3{margin:.4em 0;font-size:1.12em}
+.atelier .portalCopy .line{margin:.65em 0 0}
+.atelier .portalCopy button{padding-inline:.7em;font-size:.9em}
+.atelier .portalPicks .card{display:flex;flex-direction:column;gap:.75em}
+.atelier .portalPicks button{margin:auto 0 0;width:100%}
+.atelier .portalPicks .tag{letter-spacing:.02em}
+.atelier .legacyShelf summary{padding:.7em 0;color:#48635a}
+.atelier .shelfSearch{grid-template-columns:minmax(0,1fr) minmax(7em,22%) auto;align-items:end;gap:.65em;margin:1em 0}
+.atelier .shelfSearch label,.atelier .shelfSearch :is(input,select,button){margin:0}
+.atelier .shelfSearch input,.atelier .shelfSearch select{margin-top:.35em;min-height:44px}
+.atelier .shelfTabs button{flex:1 1 auto}
+.atelier.shelfRoom .bookGrid{margin-top:1em;gap:1em}
+.atelier .bookGrid .shelfPicture,.atelier .pauseRoom .shelfPicture{margin-bottom:1em}
+.atelier .bookGrid .shelfActions{margin:auto 0 0;padding-top:.75em}
+.atelier .shelfActions button{flex:1 1 auto;font-size:.9em;padding-inline:.55em}
+.atelier .shelfPicture .favoriteButton{
+  position:absolute;right:.55em;top:.55em;margin:0;
+  font-size:.83em;min-height:36px;background:#fffdf4f5;color:#354d46;
+  border:1px solid #ffffffc7;box-shadow:0 1px 8px #102c2344;
+}
+.atelier button.favoriteButton[aria-pressed=true]{color:#694006;background:#ffe6ac;border-color:#e1b554}
+.atelier .shelfPicture .favoriteButton:hover:enabled{background:#fff5d7;color:#643806}
+.atelier .pauseRoom{align-items:start;max-width:900px;margin:1em auto}
+.atelier .pauseRoom h3{margin:.45em 0}
+.atelier .draftTile[hidden]{display:none}
+@media(max-width:1000px){
+  .atelier .portalPair{grid-template-columns:1fr}
+  .atelier .portalTile{grid-template-columns:minmax(100px,25%) 1fr}
+  .atelier .portalPicks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:830px){
+  .atelier .portalHero{background-position:62% center;background-image:linear-gradient(90deg,#00231cec,#00231c66 72%,transparent),url("./portal.png")}
+  .atelier .pauseRoom .shelfPicture{display:none}
+  .atelier .shelfTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .atelier .shelfTabs button{padding-inline:.25em}
+}
+@media(max-width:610px){
+  .atelier .portalHero .line button{min-width:0}
+  .atelier .shelfSearch{grid-template-columns:1fr auto}
+  .atelier .shelfSearch label:first-child{grid-column:1/-1}
+  .atelier .portalPicks,.atelier .portalTile{gap:.65em}
+  .atelier .portalPicks .card{padding:.5em}
+  .atelier .portalPicks button{padding-inline:.35em;font-size:.9em}
+  .atelier .portalRoom .head small{display:none}
+}
+@media(max-width:420px){
+  .atelier .portalTile,.atelier .portalPicks{grid-template-columns:1fr}
+  .atelier .shelfTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.atelier .shelfPicture .coverCaption{position:absolute;inset:auto auto 8px 8px;background:#092b29d9;color:#fff8e4;font-size:.75em;border-radius:7px;padding:.28em .55em}
+.atelier button[hidden]{display:none}
+.atelier.portalRoom .portalHero .line button{width:auto}
+.atelier .portalTile .shelfPicture .coverCaption{display:none}
+@media(max-width:610px){.atelier.portalRoom .head small{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.zjStill) .atelier .portalPicks .card{transition:box-shadow .18s ease,border-color .18s ease}
+ html:not(.zjStill) .atelier .portalPicks .card:hover{box-shadow:0 8px 24px #213f361c;border-color:#9eb8a8}
+}
+
+/* 雪夜花店、轻松写作与阅读回顾 */
+.atelier div.zjLandscape:is(.zj-snowshop,.zj-snowbell,.zj-snowgarden,.zj-snowbridge){
+  background-image:url("./camellia.png");background-size:201% 201.5%;
+}
+.atelier div.zj-snowbell{background-position:right top}
+.atelier div.zj-snowgarden{background-position:left bottom}
+.atelier div.zj-snowbridge{background-position:right bottom}
+.atelier :is(.portalHero,.writingHero) .line{flex-wrap:wrap;gap:.6em;margin-top:1em}
+.atelier .writingHero .line button{background:#fffaec;color:#1d493e;border-color:#f7dfac}
+.atelier .writingHero .line button:first-child{background:#f1d59c;color:#452c13}
+.atelier .writingHero .line button:hover{background:#fff;color:#164434}
+.atelier .moodGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em}
+.atelier .moodGrid>.card{display:flex;flex-direction:column;min-width:0;gap:.7em;background:linear-gradient(160deg,#fffef9,#f6f2e6);border:1px solid #dbd5be}
+.atelier .moodGrid .card h3,.atelier.simpleRoom h3{font:600 1.2em/1.5 "STZhongsong","SimSun",serif;color:#204d44;margin:.3em 0}
+.atelier .moodGrid .card p{margin:0 0 1em;color:#506259;line-height:1.8}
+.atelier .moodGrid .card button{margin-top:auto;white-space:normal}
+.atelier .moodGrid .coverCaption{display:none}
+.atelier .simpleNav{display:flex;overflow-x:auto;flex-wrap:nowrap;padding:.45em 0 .75em;gap:.5em}
+.atelier .simpleNav button{flex:none;max-width:18em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:2em}
+.atelier .simpleSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1.3em}
+.atelier .simpleSplit>.card{min-width:0;margin:0;padding:clamp(16px,2vw,30px)}
+.atelier .simpleSplit label{display:block;min-width:0;flex:1;margin:.6em 0;color:#34594f}
+.atelier .simpleSplit :is(select,input,textarea){width:100%;box-sizing:border-box;margin-top:.35em;background:#fffefa;border-radius:10px}
+.atelier .simpleSplit textarea{min-height:10em;line-height:1.8;resize:vertical}
+.atelier .simpleSplit>.card:last-child{background:linear-gradient(#fffcf4,#faf1dd);border:1px solid #dfcda8;box-shadow:0 12px 35px #61492114,inset 0 0 0 6px #fff9ed;overflow-wrap:anywhere}
+.atelier .simpleStory{font:1.1em/1.95 "STZhongsong","SimSun",serif;white-space:pre-wrap;color:#343c33;margin:1em 0}
+.atelier .simpleChoices{display:grid;gap:.55em;margin:1.2em 0}
+.atelier .simpleChoices button{white-space:normal;overflow-wrap:anywhere;min-height:2.9em}
+.atelier .readRecap,.atelier .readList{max-width:48em;margin:1em auto;background:#fffbef;color:#28483e;border:1px solid #dcd1b7;border-radius:16px;padding:.85em 1.3em}
+.atelier .readRecap summary{cursor:pointer;font-weight:600;color:#305c50}
+.atelier .readLine{padding:1em 0;overflow-wrap:anywhere}
+.atelier .readLine+.readLine{border-top:1px solid #e4d9bf}
+.atelier .readLine strong{font-size:.9em;color:#885928}
+.atelier .readLine p{margin:.4em 0 0;white-space:pre-wrap;line-height:1.85;color:#2d433b}
+@media(min-width:831px){
+ .atelier .simpleSplit>.card:last-child{position:sticky;top:6em;max-height:calc(100vh - 8em);overflow:auto;box-sizing:border-box}
+}
+@media(max-width:1080px){.atelier .moodGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:830px){.atelier .simpleSplit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.atelier .moodGrid{grid-template-columns:minmax(0,1fr)}.atelier .simpleSplit .line label{flex-basis:100%}}
+
+/* 海街第一炉 */
+.atelier div.zjLandscape:is(.zj-tidefront,.zj-tidedough,.zj-tideoven,.zj-tidenight){
+  background-image:url("./tide.png");background-size:201% 201.5%;
+}
+.atelier div.zj-tidedough{background-position:right top}
+.atelier div.zj-tideoven{background-position:left bottom}
+.atelier div.zj-tidenight{background-position:right bottom}
+.atelier .tideGoal{
+  background:linear-gradient(110deg,#103f40,#235852);color:#fffbef;border:1px solid #305e54;
+  border-radius:16px;padding:1em 1.25em;margin:.8em 0 1.2em;box-shadow:0 7px 19px #1f483816
+}
+.atelier .tideGoal>strong{font:600 1.08em "STZhongsong","SimSun",serif;color:#f5d492;letter-spacing:.09em}
+.atelier .tideGoal>div{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.5em;margin-top:.45em}
+.atelier .tideGoal span{overflow-wrap:anywhere}
+.atelier .tideGoal small{color:#ffedc5}
+.atelier .tideGoal progress{flex:1 1 12em;min-width:0;width:100%;height:.54em;border:none;appearance:none}
+.atelier .tideGoal progress::-webkit-progress-bar{background:#062e31;border-radius:1em}
+.atelier .tideGoal progress::-webkit-progress-value{background:linear-gradient(90deg,#eaa456,#ffe1a4);border-radius:1em}
+.atelier .zjRail button.tradeCard{
+  width:100%;display:grid;grid-template-columns:clamp(80px,8vw,124px) 1fr;align-items:center;
+  text-align:left;gap:.8em;padding:.56em;border-radius:14px;white-space:normal;line-height:1.5
+}
+.atelier .zjRail button.tradeCard:enabled{color:#fffdf2;background:linear-gradient(115deg,#285e58,#133f40);border-color:#184c45}
+.atelier .zjRail button.tradeCard:hover:enabled{background:#226459;box-shadow:0 6px 15px #103b3421}
+.atelier .zjRail button.tradeCard:disabled{background:#f3efe6;color:#5d584e;opacity:1;border:1px solid #d7cbb7}
+.atelier button.tradeCard:disabled .zjLandscape{filter:saturate(.45)}
+.atelier .tradeCard .zjLandscape{margin:0;box-shadow:none;border-radius:9px}
+.atelier .tradeCard strong{display:block;margin-bottom:.22em;font-size:1.07em;color:inherit}
+.atelier .tradeCard span span{font-size:.84em;font-weight:400;overflow-wrap:anywhere}
+.atelier .tradeSample{max-width:19em;margin:auto}
+.atelier :is(.tradeHint,.tideProfit){background:#f6e9ce;border-left:4px solid #bf833b;color:#604120;line-height:1.85;border-radius:9px;padding:.7em 1em}
+.atelier .tideDesk p[role=status]{color:#99441d}
+.atelier .tideDesk p:empty{display:none}
+.atelier .tideDesk>.card:last-child p{color:#35473e;line-height:1.9}
+.atelier .tideDesk h3{font:600 1.34em/1.5 "STZhongsong","SimSun",serif;overflow-wrap:anywhere;color:#23493d}
+@media(max-width:830px){
+ .atelier .split:has(.tradeCard)>.zjRail{grid-row:1}
+ .atelier .tideGoal{padding:.85em 1em}
+ .atelier .tideGoal>div{display:grid;grid-template-columns:minmax(0,1fr)}
+ .atelier .zjRail button.tradeCard{margin:0 0 .55em;grid-template-columns:82px minmax(0,1fr)}
+}
